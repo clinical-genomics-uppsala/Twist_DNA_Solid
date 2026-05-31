@@ -4,6 +4,9 @@ units: "units_references.tsv"
 
 default_container: "docker://hydragenetics/common:0.0.1"
 
+modules:
+  references: "svdb"
+
 reference:
   fasta: "/data/ref_genomes/hg19/bwa/BWA_0.7.10_refseq/hg19.with.mt.fasta"
   dict: "/data/ref_genomes/hg19/bwa/BWA_0.7.10_refseq/hg19.with.mt.dict"

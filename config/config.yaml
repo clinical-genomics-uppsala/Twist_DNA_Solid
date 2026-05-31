@@ -4,6 +4,17 @@ units: "units.tsv"
 
 default_container: "docker://hydragenetics/common:0.0.1"
 
+modules:
+  alignment: "develop"
+  annotation: "develop"
+  biomarker: "develop"
+  cnv_sv: "develop"
+  filtering: "develop"
+  fusions: "develop"
+  prealignment: "develop"
+  qc: "develop"
+  snv_indels: "develop"
+
 trimmer_software: "fastp"
 
 reference:

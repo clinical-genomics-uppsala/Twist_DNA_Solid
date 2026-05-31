@@ -1,0 +1,49 @@
+---
+pipeline:
+  id: wp1_gms560
+  aliases:
+    - wp1_gmsprio
+  name: Twist_DNA_Solid
+  assay: panel
+  genome_build: hg19
+
+entrypoints:
+  analysis: workflow/Snakefile
+  references: workflow/Snakefile_references.smk
+
+layout:
+  local_rules_dir: workflow/rules
+  local_scripts_dir: workflow/scripts
+  schemas_dir: workflow/schemas
+  report: report/workflow.rst
+
+rule_groups:
+  common: workflow/rules/common.smk
+  reference_common: workflow/rules/common_references.smk
+  result_files: workflow/rules/result_files.smk
+  reference_result_files: workflow/rules/result_files_references.smk
+
+hydra_modules:
+  source: config.modules
+  loader: hydra_genetics.utils.misc.get_module_snakefile
+  local_module_root_config_key: hydra_local_path
+  modules:
+    - alignment
+    - annotation
+    - biomarker
+    - cnv_sv
+    - filtering
+    - fusions
+    - prealignment
+    - qc
+    - references
+    - snv_indels
+
+scripts:
+  pipeline_specific: []
+  shared_tool_candidates: []
+
+harmonization_notes:
+  - Direct github() module loading should be avoided so the pipeline can run from packed local hydra modules.
+  - Reference generation is a separate entrypoint and should share the same local module loader.
+  - This older panel pipeline is a useful compatibility test for the common manifest approach.

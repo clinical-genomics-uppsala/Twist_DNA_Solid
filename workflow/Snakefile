@@ -6,6 +6,8 @@ __copyright__ = "Copyright 2021, Jonas A"
 __email__ = "jonas.almlof@igp.uu.se"
 __license__ = "GPL-3"
 
+# Workflow structure is documented in workflow/manifest.yaml. Keep local rule
+# includes grouped here and load reusable hydra modules below rule all.
 
 include: "rules/common.smk"
 include: "rules/result_files.smk"
@@ -16,56 +18,76 @@ rule all:
 
 report: "report/workflow.rst"
 
+# Reusable hydra modules. Module versions are pinned in config.modules and can
+# be resolved from a packed local hydra-genetics tree by get_module_snakefile.
 module prealignment:
-   snakefile: github("hydra-genetics/prealignment", path="workflow/Snakefile", tag="develop")
-   config: config
+    snakefile:
+        get_module_snakefile(config, "hydra-genetics/prealignment", path="workflow/Snakefile", tag=config["modules"]["prealignment"])
+    config:
+        config
 
 use rule * from prealignment as prealignment_*
 
 module alignment:
-   snakefile: github("hydra-genetics/alignment", path="workflow/Snakefile", tag="develop")
-   config: config
+    snakefile:
+        get_module_snakefile(config, "hydra-genetics/alignment", path="workflow/Snakefile", tag=config["modules"]["alignment"])
+    config:
+        config
 
 use rule * from alignment as alignment_*
 
 module snv_indels:
-   snakefile: github("hydra-genetics/snv_indels", path="workflow/Snakefile", tag="develop")
-   config: config
+    snakefile:
+        get_module_snakefile(config, "hydra-genetics/snv_indels", path="workflow/Snakefile", tag=config["modules"]["snv_indels"])
+    config:
+        config
 
 use rule * from snv_indels as snv_indels_*
 
 module annotation:
-   snakefile: github("hydra-genetics/annotation", path="workflow/Snakefile", tag="develop")
-   config: config
+    snakefile:
+        get_module_snakefile(config, "hydra-genetics/annotation", path="workflow/Snakefile", tag=config["modules"]["annotation"])
+    config:
+        config
 
 use rule * from annotation as annotation_*
 
 module filtering:
-   snakefile: github("hydra-genetics/filtering", path="workflow/Snakefile", tag="develop")
-   config: config
+    snakefile:
+        get_module_snakefile(config, "hydra-genetics/filtering", path="workflow/Snakefile", tag=config["modules"]["filtering"])
+    config:
+        config
 
 use rule * from filtering as filtering_*
 
 module qc:
-   snakefile: github("hydra-genetics/qc", path="workflow/Snakefile", tag="develop")
-   config: config
+    snakefile:
+        get_module_snakefile(config, "hydra-genetics/qc", path="workflow/Snakefile", tag=config["modules"]["qc"])
+    config:
+        config
 
 use rule * from qc as qc_*
 
 module biomarker:
-   snakefile: github("hydra-genetics/biomarker", path="workflow/Snakefile", tag="develop")
-   config: config
+    snakefile:
+        get_module_snakefile(config, "hydra-genetics/biomarker", path="workflow/Snakefile", tag=config["modules"]["biomarker"])
+    config:
+        config
 
 use rule * from biomarker as biomarker_*
 
 module fusions:
-   snakefile: github("hydra-genetics/fusions", path="workflow/Snakefile", tag="develop")
-   config: config
+    snakefile:
+        get_module_snakefile(config, "hydra-genetics/fusions", path="workflow/Snakefile", tag=config["modules"]["fusions"])
+    config:
+        config
 
 use rule * from fusions as fusions_*
 
 module cnv_sv:
-   snakefile: github("hydra-genetics/cnv_sv", path="workflow/Snakefile", tag="develop")
-   config: config
+    snakefile:
+        get_module_snakefile(config, "hydra-genetics/cnv_sv", path="workflow/Snakefile", tag=config["modules"]["cnv_sv"])
+    config:
+        config
 
 use rule * from cnv_sv as cnv_sv_*
